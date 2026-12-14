@@ -1,72 +1,46 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { useFavorites } from '../context/FavoritesContext';
 
-// Requirement 5: Modular React component with props & state
-export const SpotCard = ({ item }) => {
-  const { isFavorite, toggleFavorite } = useFavorites();
-  const fav = isFavorite(item.id);
-  const detailUrl = `/details/${encodeURIComponent(item.id)}`;
-
-  const handleFavoriteClick = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    toggleFavorite(item.id, item.name);
-  };
-
+export const SpotCard = ({ spot, isFavorite, onToggleFavorite, onViewDetails }) => {
   return (
-    <article className="spot-card" id={`card-${item.id}`}>
-      <div className="spot-image-wrapper">
-        <img src={item.image} alt={item.name} loading="lazy" />
-        <span className="spot-category-badge">{item.category}</span>
-        <button
-          type="button"
-          className={`spot-fav-btn ${fav ? 'active' : ''}`}
-          data-fav-id={item.id}
-          title={fav ? 'Remove from Saved' : 'Save to Bucket List'}
-          onClick={handleFavoriteClick}
-          aria-label={fav ? 'Remove from bucket list' : 'Add to bucket list'}
+    <div className="spot-card">
+      <div className="card-image-wrap">
+        <img src={spot.image} alt={spot.name} className="card-img" />
+        <span className="card-category">{spot.category}</span>
+        
+        <button 
+          className={`card-fav-btn ${isFavorite ? 'saved' : ''}`}
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleFavorite(spot.id);
+          }}
+          title={isFavorite ? "Remove from Favorites" : "Save to Favorites"}
         >
-          <i className={fav ? 'fas fa-heart text-danger' : 'far fa-heart'}></i>
+          <i className={`fa-${isFavorite ? 'solid' : 'regular'} fa-heart`}></i>
         </button>
       </div>
 
-      <div className="spot-content">
-        <div className="spot-meta">
-          <div className="spot-rating">
-            <i className="fas fa-star"></i>
-            <span>{item.rating}</span>
-            <span style={{ color: 'var(--color-text-light)', fontWeight: 400 }}>
-              ({item.reviewsCount || 50})
-            </span>
-          </div>
-          <div className="spot-location">
-            <i className="fas fa-map-marker-alt"></i>
-            <span>{item.location || 'Bathinda'}</span>
-          </div>
+      <div className="card-body">
+        <div className="card-header">
+          <h3 className="card-title">{spot.name}</h3>
+          <span className="card-rating">
+            <i className="fa-solid fa-star"></i> {spot.rating}
+          </span>
         </div>
 
-        <h3 className="spot-title">
-          <Link to={detailUrl}>{item.name}</Link>
-        </h3>
-        
-        {item.punjabiName && (
-          <div className="spot-punjabi">{item.punjabiName}</div>
-        )}
-        
-        <p className="spot-desc">{item.description || item.tagline}</p>
+        <p className="card-tagline">{spot.tagline}</p>
 
-        <div className="spot-footer">
-          <div className="spot-price-info">
-            <span className="spot-price-label">Estimated Cost</span>
-            <span className="spot-price-val">{item.priceRange || 'Free'}</span>
-          </div>
-          <Link to={detailUrl} className="btn btn-secondary btn-sm">
-            <span>View Details</span>
-            <i className="fas fa-arrow-right"></i>
-          </Link>
+        <div className="card-meta">
+          <span><i className="fa-solid fa-ticket"></i> {spot.entryFee}</span>
+          <span><i className="fa-solid fa-clock"></i> {spot.timings.split('(')[0]}</span>
         </div>
+
+        <button 
+          className="btn-details"
+          onClick={() => onViewDetails(spot)}
+        >
+          View Spot Details <i className="fa-solid fa-arrow-right"></i>
+        </button>
       </div>
-    </article>
+    </div>
   );
 };
