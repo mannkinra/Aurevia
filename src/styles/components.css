@@ -1,0 +1,81 @@
+/* Aurevia React Component Enhancements */
+
+/* Navigation active class for React Router NavLink */
+.nav-link.active {
+  color: var(--color-sky) !important;
+  font-weight: 700;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--color-sky);
+  border-radius: 2px;
+}
+
+/* Spinner Loader */
+.loading-spinner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 1rem;
+  gap: 1rem;
+  color: var(--color-navy);
+}
+
+.loading-spinner {
+  font-size: 2.5rem;
+  color: var(--color-sky);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error State Container */
+.error-container {
+  max-width: 600px;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+/* Print Itinerary Media Query */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-itinerary, #printable-itinerary * {
+    visibility: visible;
+  }
+  #printable-itinerary {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white;
+    color: black;
+    padding: 20px;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Custom Marker */
+.custom-map-marker {
+  background: transparent;
+  border: none;
+}

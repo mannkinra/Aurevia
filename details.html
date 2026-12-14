@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experience Details — Aurevia Bathinda</title>
+  <meta name="description" content="Discover detailed information, history, visiting hours, ticket prices, audio guide, traveler reviews, and nearby food for top Bathinda attractions on Aurevia." />
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  
+  <!-- Global Design System -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Dynamic Injected Header -->
+  <div id="navbar-placeholder"></div>
+
+  <main>
+    <!-- Dynamic Spot Details Container populated by js/details.js -->
+    <div id="details-content">
+      <div class="container section-padding" style="text-align: center;">
+        <div style="padding: 3rem; background: white; border-radius: var(--radius-xl); border: 1px solid var(--color-border); max-width: 500px; margin: 0 auto;">
+          <i class="fas fa-spinner fa-spin" style="font-size: 2.5rem; color: var(--color-sky); margin-bottom: 1rem;"></i>
+          <p style="font-size: 1.1rem; color: var(--color-navy); font-weight: 600;">Loading Bathinda Experience...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Dynamic Injected Footer -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/details.js"></script>
+</body>
+</html>
+
